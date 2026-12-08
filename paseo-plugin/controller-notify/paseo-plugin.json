@@ -1,0 +1,9 @@
+{
+  "id": "controller-notify",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.13.0"
+  },
+  "name": "Controller notify",
+  "description": "Tells the Controller session when an issue session closes or is archived."
+}
