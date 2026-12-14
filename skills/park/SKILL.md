@@ -83,7 +83,7 @@ Don't message the Controller: the controller-notify Paseo plugin tells it when t
 
 ## Unattended
 
-`idle-sweep.py` (launchd, every 30 minutes) sends an "Auto-park" prompt to a Paseo session idle 4+ hours in a worktree on a branch. {{NAME}} isn't there to answer, so the same steps run with these changes:
+`idle-sweep.py` (launchd, every 30 minutes) sends an "Auto-park" prompt to a Paseo session idle an hour or more in a worktree on a branch, but only after hours (weekdays from 15:00, and weekends). During the work day it parks nothing, so sessions keep their context. {{NAME}} isn't there to answer, so the same steps run with these changes:
 
 - **No go-ahead wait** before step 4. The safety checks are the gate instead.
 - **No issue is not a blocker:** follow step 1's lookup and file a new issue when nothing clearly matches, labelled in the description as filed by auto-park.

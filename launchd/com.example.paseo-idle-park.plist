@@ -14,7 +14,9 @@
     <key>PATH</key>
     <string>{{HOME}}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
     <key>PARK_IDLE_HOURS</key>
-    <string>4</string>
+    <string>1</string>
+    <key>PARK_END_OF_DAY_HOUR</key>
+    <string>15</string>
   </dict>
   <key>StartInterval</key>
   <integer>1800</integer>

@@ -5,8 +5,9 @@ The one home for this rule. The morning plan and the controller-notify plugin bo
 ## When to speak
 
 - **Morning plan:** the ranked **Up next** list (3 to 5 items, top two marked "start now"), plus **Waiting on** and any **Deferred** item due today.
-- **A session ends:** an `Ended ABC-123 (closed|archived)` line from controller-notify, or a session opening its PR. Read that issue's newest `**Parked**` comment for where it stands, then offer the next item.
-- **Never** when every issue slot is taken: fewer than {{MAX_SESSIONS}} live issue sessions (`paseo ls -g --json`, any status but closed, not counting the Controller or asides). If all are taken, say nothing.
+- **A session ends:** an `Ended ABC-123 (archived)` line from controller-notify, or a session opening its PR. Read that issue's newest `**Parked**` comment for where it stands, then offer the next item.
+- **`(closed)` is not an end.** Paseo frees an idle session's process after about an hour; the session resumes with its context when {{NAME}} writes to it. Don't park, archive, push or re-status it, and don't reply. Parking idle sessions is the idle sweep's job, after hours only (`skills/park/idle-sweep.py`).
+- **Never** when every issue slot is taken: fewer than {{MAX_SESSIONS}} live issue sessions (`paseo ls -g --json`, any unarchived session counts, closed ones too, not counting the Controller or asides). If all are taken, say nothing.
 - **The offer** is one line: `next: <issue link with title>, <why now>. Start it?` {{NAME}} approves every spawn; start only through `resume` after a yes.
 
 ## Decision order

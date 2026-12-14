@@ -50,7 +50,7 @@ It's a set of plain files: two skills, one ranking rule, a prompt or two, a git 
 | `controller/up-next.md` | The ranking and offer rules: the one file you tune |
 | `controller/morning-plan.prompt.md` | Weekday morning heartbeat |
 | `skills/resume/` | Open an issue in a fresh worktree + session, seeded with its handoff |
-| `skills/park/` | Save, hand off, tear down; plus `idle-sweep.py`, which nudges sessions idle 4h+ to park themselves |
+| `skills/park/` | Save, hand off, tear down; plus `idle-sweep.py`, which, after hours only, nudges sessions idle an hour to park themselves |
 | `skills/controller-setup/` | The installer interview |
 | `claude-md/issue-rule.md` | The tracker + git rules every session follows (goes in `~/.claude/CLAUDE.md`) |
 | `hooks/guard-git.py` | PreToolUse hook that blocks destructive git when it would lose work |

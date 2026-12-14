@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Nudge Paseo sessions idle in a worktree to park themselves. Run by launchd; --dry-run lists what it would nudge."""
+"""After hours (weekdays from PARK_END_OF_DAY_HOUR, weekends), nudge Paseo sessions idle in a worktree to park themselves. Run by launchd; --dry-run lists what it would nudge."""
 import json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
-IDLE_HOURS = float(os.environ.get("PARK_IDLE_HOURS", "4"))
+IDLE_HOURS = float(os.environ.get("PARK_IDLE_HOURS", "1"))
+END_OF_DAY_HOUR = int(os.environ.get("PARK_END_OF_DAY_HOUR", "15"))
 RENUDGE_HOURS = 24
 HOME = os.path.expanduser("~")
 STATE_DIR = os.path.join(HOME, ".claude", "park")
@@ -38,8 +39,16 @@ def log(msg):
         f.write(line + "\n")
 
 
+def after_hours(local):
+    return local.weekday() >= 5 or local.hour >= END_OF_DAY_HOUR or local.hour < 6
+
+
 def main(dry_run):
     now = datetime.now(timezone.utc)
+    if not after_hours(datetime.now()) and "--any-time" not in sys.argv:
+        if dry_run:
+            print(f"work hours (before {END_OF_DAY_HOUR}:00 on a weekday): nothing parks")
+        return
     nudged = json.load(open(STATE)) if os.path.exists(STATE) else {}
     opted_out = {a["id"] for a in paseo("ls", "-g", "--label", OPT_OUT_LABEL) or []}
     for a in paseo("ls", "-g") or []:
